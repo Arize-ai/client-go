@@ -20,7 +20,7 @@ which one you should pick.
 | Version | Repository | Module path | Status | What it does |
 |---|---|---|---|---|
 | **v1** | [Arize-ai/client-go-v1](https://github.com/Arize-ai/client-go-v1) | `github.com/Arize-ai/client-go-v1` | Maintenance mode | Streams ML model predictions, actuals, features, tags, embeddings, and SHAP values to the Arize ingest endpoint. |
-| **v2** | [Arize-ai/client-go-v2](https://github.com/Arize-ai/client-go-v2) | `github.com/Arize-ai/client-go-v2` | Pre-release (`v0.x.y`) | Typed Go client for the Arize REST API. Mirrors the Python v8 SDK surface. Active development. |
+| **v2** | [Arize-ai/client-go-v2](https://github.com/Arize-ai/client-go-v2) | `github.com/Arize-ai/client-go-v2` | Pre-release (`v0.x.y`) | Typed Go client for the Arize REST API. Active development. |
 
 ---
 
@@ -113,9 +113,8 @@ Repository: <https://github.com/Arize-ai/client-go-v2>
 Module: `github.com/Arize-ai/client-go-v2`
 
 The v2 SDK is a typed Go client for the Arize REST API, generated from the
-same OpenAPI spec that backs the [Python v8 SDK](https://pypi.org/project/arize/).
-Its goal is to give Go callers parity with the Python client for every
-resource exposed by the REST surface.
+platform's OpenAPI specification. Its goal is to give Go callers full coverage
+of every resource exposed by the REST surface.
 
 Today the v2 client provides a foundation that includes:
 
@@ -123,7 +122,7 @@ Today the v2 client provides a foundation that includes:
 - **`arize.Config`** — full configuration surface (region, custom endpoints,
   on-prem `SingleHost`/`SinglePort`, `BaseDomain`, TLS verification, HTTP
   timeout, payload limits, local cache directory) with env-var resolution
-  matching Python v8 (`ARIZE_API_KEY`, `ARIZE_API_HOST`, `ARIZE_REGION`,
+  (`ARIZE_API_KEY`, `ARIZE_API_HOST`, `ARIZE_REGION`,
   `ARIZE_REQUEST_VERIFY`, …)
 - **Regions** — `RegionUSCentral`, `RegionEUWest`, `RegionCACentral`,
   `RegionUSEast`, plus `RegionEndpointsFor` lookup
@@ -136,7 +135,7 @@ Today the v2 client provides a foundation that includes:
 
 Additional subclients — datasets, experiments, prompts, projects, evaluators,
 tasks, annotation configs, AI integrations, organizations, spaces, users —
-are being added incrementally to match Python v8. See the
+are being added incrementally. See the
 [v2 CHANGELOG](https://github.com/Arize-ai/client-go-v2/blob/main/CHANGELOG.md)
 for what has shipped.
 
@@ -213,20 +212,11 @@ v2 is **pre-release**. Versions are `v0.x.y` and the public API surface may
 change without notice until `v1.0.0`. Pin a specific version in your `go.mod`
 if you depend on it.
 
-### Parity with the Python SDK
-
-v2 is designed to track the [Arize Python v8 SDK](https://pypi.org/project/arize/)
-endpoint by endpoint. Naming follows Go idioms (e.g. `InsecureSkipVerify`
-matching `tls.Config` instead of inverting Python's `request_verify`), but
-defaults, env-var names, validation rules, and authentication headers stay
-aligned.
-
 ---
 
 ## Project links
 
 - Arize platform: <https://arize.com>
-- Python SDK (reference implementation for v2): <https://github.com/Arize-ai/client_python>
 - Docs: <https://docs.arize.com>
 - Phoenix (OSS tracing & evals): <https://github.com/Arize-ai/phoenix>
 - OpenInference (OSS instrumentation): <https://github.com/Arize-ai/openinference>
